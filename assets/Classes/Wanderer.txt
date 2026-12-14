@@ -1,0 +1,65 @@
+CLASS NAME: Wanderer
+
+1 = Primary
+2 = Secondary
+3 = Special
+4 = Defensive
+
+a = Modifier1 (Short Name)
+b = Modifier2 
+c = Modifier3 
+d = Modifier4 
+e = Modifier5 --Optional future modifier slot
+When modifiers change stats it will be specified otherwise they dont change them
+-----------------------
+1: Celestial Fire
+Dmg: 15(x3) GCD: 1.5 CD: 0
+Send a spiral of three of explosive projectiles.
+applies overheat on each hit
+1a: Primary Modifier1 effect
+Dmg: 5(x10) GCD: 1
+Snap your fingers and send a fan of 10 explosive projectiles
+applies overheat on each hit
+1b: 
+1c: 
+1d: 
+1e: 
+--------------------------------------------------
+2: Solar Grenade
+Dmg: 35(x8) GCD: 0.35 CD: 2 Max Uses: 3
+Throw a star that explodes on contact when detonated it releases a sphere of energy that lasts 8 seconds and deals damage to targets in its radius
+(Solar grenades can be shot mid air by the user)
+2a: 
+2b: 
+2c: 
+2d: 
+2e: 
+-----------------------------------------------------
+3: Constellation
+Dmg: 200 GCD: 0.5 CD: 20 Max Uses: 6
+Shoot yourself in any direction going through enemies
+Colliding with Solar Grenades or enemies affected by Meltdown will cause Supernovas.
+
+3a: 
+3b: 
+3c: 
+3d: 
+3e: 
+-----------------------------------------------------
+4: Astral Projection
+GCD:0  CD:20
+Provide Spoofed to yourself and nearby allies for a short moment.
+Supernovas deal secondary damage. 
+Each implosion reduce the cooldown on your special by 1 second
+
+4a:
+Provide Spoofed for yourself and nearby allies for a short moment.
+supernovas summon up to 17 stars that orbit around you
+upon contact with a target they implode dealing special damage.
+Supernovas no longer deal damage or reduce cooldowns
+
+4b: 
+4c: 
+4d: 
+4e: 
+
