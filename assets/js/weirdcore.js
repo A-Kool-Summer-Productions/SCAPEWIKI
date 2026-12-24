@@ -16,7 +16,9 @@ class WeirdcoreManager {
             'DISCONNECT',
             'SYSTEM ERROR',
             'REALITY CHECK',
-            'DO YOU REMEMBER?'
+            'DO YOU REMEMBER?',
+            'WHERE ARE WE?',
+            'DEATH IS A CONSTANT'
         ];
 
         this.titles = [
