@@ -165,6 +165,22 @@ body::before {
     flex-direction: column;
 }
 
+.sticky-corner-item {
+    position: fixed;
+    bottom: 20px;      
+    right: 20px;       
+    z-index: 9999;     
+    color: white;
+
+    border-radius: 50px;
+    box-shadow: 0 0px 20px rgba(0, 0, 0, 0.2);
+    font-family: sans-serif;
+    text-decoration: none;
+}
+
+.sticky-corner-item:hover {
+    transform: scale(1.24);
+}
 /* ==========================================
    Header Styles
    ========================================== */
