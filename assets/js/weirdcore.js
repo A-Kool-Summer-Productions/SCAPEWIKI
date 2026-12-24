@@ -1,5 +1,5 @@
-// Weirdcore Dynamic Text and Title Manager
-class WeirdcoreManager {
+// floatingbgText Dynamic Text and Title Manager
+class floatingbgTextManager {
     constructor() {
         this.phrases = [
             'REMEMBER',
@@ -44,26 +44,26 @@ class WeirdcoreManager {
     }
 
     init() {
-        this.createWeirdcoreElements();
+        this.createfloatingbgTextElements();
         this.startTitleGlitch();
         this.animateBackgroundText();
         this.addRandomEvents();
     }
 
-    createWeirdcoreElements() {
+    createfloatingbgTextElements() {
         // Create container if it doesn't exist
-        if (!document.querySelector('.weirdcore-container')) {
+        if (!document.querySelector('.floatingbgText-container')) {
             const container = document.createElement('div');
-            container.className = 'weirdcore-container';
+            container.className = 'floatingbgText-container';
             document.body.insertBefore(container, document.body.firstChild);
         }
 
-        const container = document.querySelector('.weirdcore-container');
+        const container = document.querySelector('.floatingbgText-container');
         
         // Create multiple floating text elements
         for (let i = 0; i < 8; i++) {
             const textElement = document.createElement('div');
-            textElement.className = 'weirdcore-text';
+            textElement.className = 'floatingbgText-text';
             const phrase = this.phrases[Math.floor(Math.random() * this.phrases.length)];
             textElement.textContent = phrase;
             textElement.setAttribute('data-text', phrase);
@@ -106,7 +106,7 @@ class WeirdcoreManager {
     }
 
     animateBackgroundText() {
-        const textElements = document.querySelectorAll('.weirdcore-text');
+        const textElements = document.querySelectorAll('.floatingbgText-text');
         
         // Animate each text element on a 10 second cycle
         textElements.forEach((element, index) => {
@@ -164,7 +164,7 @@ class WeirdcoreManager {
         // Random text intensity changes
         setInterval(() => {
             if (Math.random() > 0.7) {
-                const container = document.querySelector('.weirdcore-container');
+                const container = document.querySelector('.floatingbgText-container');
                 container.classList.toggle('intense');
                 setTimeout(() => {
                     container.classList.remove('intense');
@@ -177,10 +177,10 @@ class WeirdcoreManager {
 // Initialize when DOM is ready AND after a small delay to ensure everything is loaded
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
-        setTimeout(() => new WeirdcoreManager(), 100);
+        setTimeout(() => new floatingbgTextManager(), 100);
     });
 } else {
-    setTimeout(() => new WeirdcoreManager(), 100);
+    setTimeout(() => new floatingbgTextManager(), 100);
 }
 
 // Also handle page visibility to enhance the effect
