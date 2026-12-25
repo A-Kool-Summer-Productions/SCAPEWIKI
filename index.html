@@ -10,86 +10,71 @@
 </head>
 
 <body>
-    <div class="content-wrapper">
-        <!-- Sidebar placeholder -->
-        <div class="window"
-            style="position: relative;z-index: 1;max-width: 200px;margin: 0 auto;min-height: 100vh;display: flex;flex-direction: column;">
-            <div class="title-bar">
-                <div class="title-bar-text">SideBar</div>
-                <div class="title-bar-controls">
-                    <button aria-label="Minimize"></button>
-                    <button aria-label="Maximize"></button>
-                    <button aria-label="Close"></button>
+    <!--page container-->
+    <div class="container">
+         <!-- Sidebar -->
+        <sidebar>
+            <div class="window"
+                style="position: relative;z-index: 1;max-width: 100vh;margin: 0 auto;display: flex;flex-direction: column;position: sticky;
+    bottom: 10px; 
+    top: 8px;">
+                <div class="title-bar">
+                    <div class="title-bar-text">Game Title</div>
+                    <div class="title-bar-controls">
+                        <button aria-label="Minimize"></button>
+                        <button aria-label="Maximize"></button>
+                        <button aria-label="Close"></button>
+                    </div>
+                </div>
+                <div style="padding: 8px">
+                    <div class="sidebar-placeholder"></div>
+                    <!-- Navbox -->
+                    <div class="navbox-placeholder"></div>
                 </div>
             </div>
-            <div class="sidebar-placeholder"></div>
-        </div>
+        </sidebar>
+        <!--end of sidebar-->
+
         <!--Main Content-->
-        <div class="window"
-            style="position: relative;z-index: 1;max-width: 700px;margin: 0 auto;height: fit-content;display: flex;flex-direction: column;">
-            <div class="title-bar">
-                <div class="title-bar-text">Main Page</div>
-                <div class="title-bar-controls">
-                    <button aria-label="Minimize"></button>
-                    <button aria-label="Maximize"></button>
-                    <button aria-label="Close"></button>
+        <main>
+            <div class="window"
+                style="position: relative;z-index: 1;max-width: 100%;margin: 0 auto;height: fit-content;display: flex;flex-direction: column;">
+                <div class="title-bar">
+                    <div class="title-bar-text">Main Page</div>
+                    <div class="title-bar-controls">
+                        <button aria-label="Minimize"></button>
+                        <button aria-label="Maximize"></button>
+                        <button aria-label="Close"></button>
+                    </div>
+                </div>
+                <div class="field-border" style="padding: 8px">
+                    <!-- Main Article Content -->
+                    <main>
+                        <article>
+                            <h1 class="article-title">Welcome to [S]_C.A.P.E Wiki</h1>
+
+                            <div class="article-meta">
+                                From AKS
+                            </div>
+
+                            <!-- Article Content -->
+                            <section id="introduction">
+                                <p>[S]_C.A.P.E is a co-op/solo fast-paced boss-rush roguelike game highly inspired
+                                    by
+                                    early
+                                    2000s aesthetics</p>
+                                <p>This is the official wiki maintained by <img style="width: 20px;" src="https://avatars.githubusercontent.com/u/87882485?v=4" alt=""></img> <a href="https://github.com/Nuskusame" target="_blank"
+                                        rel="noopener noreferrer">Nuska</a> & <img style="width: 20px;" src=https://avatars.githubusercontent.com/u/344974354?v=4;" ></img> <a href="https://github.com/camchovies">Cami</a> </p>
+                                <p>Feel free to explore the navigation menu on the left to find specific topics</p>
+                            </section>
+                        </article>
+                    </main>
+                    <!-- End of Main Article Content -->
                 </div>
             </div>
-            <div class="field-border" style="padding: 8px">
-                <!-- Main Article Content -->
-                <main class="main-content">
-                    <article class="wiki-article">
-                        <h1 class="article-title">Welcome to [S]_C.A.P.E Wiki</h1>
+        </main>
 
-                        <div class="article-meta">
-                            From AKS
-                        </div>
-
-                        <!-- Article Content -->
-                        <section id="introduction">
-                            <h2>MAIN PAGE</h2>
-                            <p>[S]_C.A.P.E is a co-op/solo fast-paced boss-rush roguelike game highly inspired by
-                                early
-                                2000s aesthetics</p>
-                            <p>This is the official wiki made by <a href="https://x.com/BearerPolar" target="_blank"
-                                    rel="noopener noreferrer">Nuskusame</a></p>
-                            <p>Feel free to explore the navigation menu on the left to find specific topics</p>
-                        </section>
-
-
-                    </article>
-                </main>
-
-            </div>
-        </div>
-
-
-        <!-- Navbox -->
-        <div class="window"
-            style="position: relative;z-index: 1;max-width: 600px;margin: 0 auto;height: fit-content;display: flex;flex-direction: column;">
-            <div class="title-bar">
-                <div class="title-bar-text">SideBar</div>
-                <div class="title-bar-controls">
-                    <button aria-label="Minimize"></button>
-                    <button aria-label="Maximize"></button>
-                    <button aria-label="Close"></button>
-                </div>
-            </div>
-            <div class="navbox-placeholder"></div>
-        </div>
-    </div>
-
-    <!-- Footer -->
-    <div class="window"
-        style="position: relative;z-index: 1;max-width: 100vh;margin: 0 auto;min-height: 20px;display: flex;flex-direction: column;">
-        <div class="title-bar">
-            <div class="title-bar-text">Footer</div>
-            <div class="title-bar-controls">
-                <button aria-label="Minimize"></button>
-                <button aria-label="Maximize"></button>
-                <button aria-label="Close"></button>
-            </div>
-        </div>
+        <!-- Footer -->
         <div class="footer-placeholder"></div>
     </div>
 

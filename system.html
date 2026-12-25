@@ -6,362 +6,422 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>[S]_C.A.P.E Wiki - System Mechanics</title>
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/98.css">
 </head>
 
 <body>
-    <!-- Weirdcore Background Elements -->
-    <div class="weirdcore-container">
-        <div class="weirdcore-text" data-text="REMEMBER">REMEMBER</div>
-        <div class="weirdcore-text" data-text="YOU ARE HERE">YOU ARE HERE</div>
-        <div class="weirdcore-text" data-text="WAKE UP">WAKE UP</div>
-        <div class="weirdcore-text" data-text="DON'T FORGET">DON'T FORGET</div>
-        <div class="weirdcore-text" data-text="IT'S WATCHING">IT'S WATCHING</div>
-    </div>
-
-    <div class="page-container">
-        <!-- Main Content Area -->
-        <div class="content-wrapper">
-            <!-- Sidebar placeholder -->
-            <div class="sidebar-placeholder"></div>
-
-            <!-- Main Article Content -->
-            <main class="main-content">
-                <article class="wiki-article">
-                    <h1 class="article-title">System Mechanics</h1>
-
-                    <div class="article-meta">
-                        <b>These are general game mechanics that are useful to know</b>
+    <div class="container">
+        <!-- Sidebar -->
+        <sidebar>
+            <div class="window" style="position: relative;z-index: 1;max-width: 100vh;margin: 0 auto;display: flex;flex-direction: column;position: sticky;
+    bottom: 10px; 
+    top: 8px;">
+                <div class="title-bar">
+                    <div class="title-bar-text">Game Title</div>
+                    <div class="title-bar-controls">
+                        <button aria-label="Minimize"></button>
+                        <button aria-label="Maximize"></button>
+                        <button aria-label="Close"></button>
                     </div>
-
-                    <!-- Table of Contents -->
-                    <div class="toc">
-                        <div class="toc-title">Contents</div>
-                        <ol class="toc-list">
-                            <li><a href="#Dashing">Dashing</a>
-                                <ol>
-                                    <li>
-                                        <a href="#GroundDash">Ground Dash</a>
-                                    </li>
-                                    <li>
-                                        <a href="#AirDash">Air Dash</a>
-                                    </li>
-                                </ol>
-                            </li>
-                            <li><a href="#DASH TECH">Dash Tech</a>
-                                <ol>
-                                    <li>
-                                        <a href="#Super Dash">Super Dash</a>
-                                    </li>
-                                    <li>
-                                        <a href="#Wave Dash">Wave Dash</a>
-                                    </li>
-                                    <li><a href="Extended Dashes">Extended Dashes</a></li>
-                                </ol>
-                            </li>
-                            <li><a href="#Damage Calculation">Damage Calculation</a>
-                                <ol>
-                                    <li><a href="#Strength Calculation Order">Strength Calculation Order</a></li>
-                                    <li><a href="#Damage Calculation Order">Damage Calculation Order</a></li>
-                                </ol>
-                            </li>
-                            <li><a href="#Cooldown">Cooldown</a>
-                                <ol>
-                                    <li><a href="#Cooldown Calculation Order">CD Calculation Order</a></li>
-                                </ol>
-                            </li>
-                            <li><a href="#Global Cool Down">Global Cool Down (GCD)</a>
-                            <li><a href="#Global Cooldown Calculation Order">GCD Calculation Order</a></li>
-                            </li>
-                            <li><a href="#Off Global Cool Down">Off Global Cool Down (oGCD)</a>
-                                <ol>
-                                    <li><a href="oGCD Length">oGCD Length</a></li>
-                                </ol>
-                            </li>
-                        </ol>
-                    </div>
-
-                    <!-- Article Content -->
-                    <section id="Dashing">
-                        <h2>Dashing</h2>
-                        <p>Dashing is an omni-directional tool that will propel the player in any given direction
-                            relative to the camera</p>
-                        <ul>
-                            <li>Dashing will increase your character's [LINEAR_VELOCITY] attribute significantly</li>
-                            <li>Dashing on the ground and in the air has drastically different effects
-                                <ul>
-                                    <b>
-                                        <li>the blue outline indicates that you cannot perform a dash</li>
-                                    </b>
-                                    <li>Note that despite being different dashes they share the same cooldown</li>
-                                    <li>You must be on the ground for the DashCD to reset</li>
-                                </ul>
-                            </li>
-
-                            <li>Dashing does in fact NOT give you invulnerability</li>
-                            <li>Neutral Dashing is performed by Dashing without pressing any directional inputs</li>
-                        </ul>
-                        <h3 id="GroundDash">GROUND DASH</h3>
-                        Ground Dash is performed when <b>INITIATING</b> a dash from the ground regardless of where the
-                        dash leads you.
-                        <ul>
-                            <li>By default Ground Dash's Cooldown is 0.8s
-                                <ul>
-                                    <li>Ground Dashing off a ledge will prevent you from replenishing your Dash CD
-                                        leaving you helpless in the air</li>
-                                </ul>
-                            </li>
-                            <li>Ground Dash is heavily influenced by ground friction. Surfaces like [ICE] has little to
-                                no friction</li>
-                            <li>Neutral Ground Dash will always give you a forwards dash input</li>
-                        </ul>
-                        <h3 id="AirDash">AIR DASH</h3>
-                        AIR Dash is performed when <b>INITIATING</b> a dash from the air regardless of where the dash
-                        leads you.
-                        <ul>
-                            <li>Air Dashing covers much more distance than Ground Dashing due to the lack of air
-                                friction
-                                <ul>
-                                    <li>
-                                        Air Dash increases the ground state's DecelerationTime dramatically for the
-                                        first 0.2s of activation. This knowledge is crucial to understanding the timing
-                                        of the <a href="#Wave Dash">[WAVEDASH]</a>
-                                    </li>
-                                </ul>
-                            </li>
-
-                            <li>
-                                Air Dash doesn't have a Cooldown, you cannot dash until you reach a ground state
-                            </li>
-                            <li>Neutral Air Dash will make you dash where the camera is pointing regardless of XYZ axis
-                                <ul>
-                                    <li>
-                                        This implies that if you dash directly on the Y axis you will not cover much
-                                        ground horizontally, but much more vertically.
-                                    </li>
-                                    <li>
-                                        Holding forwards before an Air Dash will favor horizontal velocity and add a
-                                        forwards vector to your dash making it easier to <a
-                                            href="#Wave Dash">[WAVEDASH]</a> even if the camera
-                                        is facing the Y axis.
-                                    </li>
-                                </ul>
-                            </li>
-                        </ul>
-                        <h2 id="DASH TECH">DASH TECH</h3>
-                            <p>
-                                Dash Techs require a <a href="#Dashing">Dash</a> off cooldown to perform
-                            </p>
-                            <h3 id="Super Dash">Super Dash</h3>
-                            <p>To perform a Super Dash, initiate a Ground Dash and then jump before the dash completes.
-                                This technique launches you much farther than a regular running jump.</p>
-                            <p>Superdashes can be extended</p>
-
-                            <h3 id="Wave Dash">Wave Dash</h3>
-                            <p>To perform a wave dash, Air Dash diagonally into the ground and jump within 0.2s of the
-                                dash's initiation.</p>
-                            <p>To reach the highest speed of wavedashes you have to juggle having the right angle and
-                                timing your jump input as early as possible when touching the ground</p>
-                            <p>Wavedashes can be extended</p>
-                            
-                            <h3 id="Extended Dashes">Extended Dashes</h3>
-                            <p>
-                                To perform an Extended Dash from a Ground Dash: wait 0.8 seconds after dashing (when your
-                                dash comes off cooldown and your character becomes highlighted), then jump. This
-                                preserves your superdash momentum while making your dash available again.
-                            </p>
-                            <p>All air dashes can be extended by simply dashing into the ground.</p>
-                    </section>
-                    <section id="Damage Calculation">
-                        <h2>Damage Calculation</h2>
-                        <p>There are a lot of abilities, Items, status effects and modifiers that can alter your damage.
-                            The order in which those changes occur can affect the final damage. When hovering over an
-                            ability or an Item in-game a tooltip will appear showing the final output of any changes
-                            made to the item.</p>
-
-                        <h3 id="Strength Calculation Order">Strength Calculation Order</h3>
-                        <p>Damage Bonuses from ability Modifiers purchased from M.A.I.D and items that directly affect
-                            abilities will be applied here</p>
-                        <ol>
-                            <li>
-                                <h4>Base damage</h4>
-                                <p>This is the damage written on the ability or item at which it was created</p>
-                            </li>
-                            <li>
-                                <h4>Percent Bonus</h4>
-                                <p>Items in this category are additive to eachother</p>
-                                <ul>
-                                    <li>
-                                        <p>
-                                            Example Items will be added when I come up with more items
-                                        </p>
-                                    </li>
-                                </ul>
-                            </li>
-                            <li>
-                                <h4>Flat Bonus Items</h4>
-                                <p>Items or abilities that increase your damage by a flat amount</p>
-                                <b>
-                                    Example Items will be added when I come up with more items
-                                </b>
-                            </li>
-                            <li>
-                                <h4>[OVERWRITE] Items</h4>
-                                <p>Items of this set will overwrite all previous damage calculations</p>
-                                <b>
-                                    Example Items will be added when I come up with more items
-                                </b>
-                            </li>
-                            <li>
-                                <h4>Status Effects</h4>
-                                <p>+% bonuses from buffs are added together seperately then multiplied onto the current
-                                    number</p>
-                                <ul>
-                                    <li>
-                                        <p>
-                                            Buffs will be listed here...
-                                        </p>
-                                    </li>
-                                    <li>
-                                        <p>
-                                            Buffs are applied to abilities/items before they are used. Once an ability
-                                            is activated, the buff's damage bonus persists for the entire attack
-                                            duration,
-                                            even if the buff expires during the attack. However, if you apply a buff
-                                            while
-                                            an ability or loot item is already attacking, it will not affect that
-                                            ongoing
-                                            attack cycle.
-                                        </p>
-                                    </li>
-                                </ul>
-                            </li>
-                            <li>
-                                <h4>Levels</h4>
-                                <p>+1% bonus for every level gained where level 0 is 0% bonus.</p>
-                            </li>
-                        </ol>
-                        <h3 id="Damage Calculation Order">Damage Calculation Order</h3>
-                        <p>The calculation for damage onHit. Each of these steps are multiplied on top of the previous
-                            step unless specified</p>
-                        <ol>
-                            <li>
-                                <h4>Ability or item's strength based on it's adjusted values</h4>
-                                <p>See <a href="#Strength Calculation Order">Strength Calculation Order</a></p>
-                            </li>
-                            <li>
-                                <h4>Critical damage multiplier</h4>
-                                <p>A critical hit will deal 100% more damage with a base 10% chance of crit onHit</p>
-                                <ul>
-                                    <li>
-                                        <b>
-                                            Example item of increasing crit damage
-                                        </b>
-                                    </li>
-                                    <li>
-                                        <b>
-                                            Your critical changce may be increased through items that provide Luck,
-                                            where luck caps at 60%
-                                        </b>
-                                    </li>
-                                    <li>
-                                        <b>
-                                            Items from the [DECRYPTED] set will prevent you from hitting crits
-                                        </b>
-                                    </li>
-                                </ul>
-                            </li>
-                            <li>
-                                <h4>Debuff Status Effects</h4>
-                                <p>+% bonuses from buffs are added together then multiply the damage after everything
-                                    else</p>
-                            </li>
-                        </ol>
-
-                    </section>
-
-                    <section id="Cooldown">
-                        <h2>Cooldown</h2>
-                        <p>
-                            <b>Cooldown</b>(CD), mutually exclusive to <a href="#Global Cool Down">Global Cool Down</a>,
-                            is the time required for abilities or items to be available again.
-                        <ul>
-                            <li>The minimum CD for loot that activates on a cooldown is 1s</li>
-                            <li>On cooldown resets, there is a 200ms delay between the reset proc and the actual reset
-                            </li>
-                            <li>[CD REDUCTION ITEM] will not affect loot that cannot be affected by cooldown resets
-                                <ul>
-                                    <li>loot that cannot be affected will explicitly state so.</li>
-                                </ul>
-                            </li>
-                            
-                        </ul>
-                        <h3 id="Cooldown Calculation Order">Cooldown Calculation Order</h3>
-                        <ol>
-                            <b>
-                                <li>Items that add or substract cooldowns</li>
-                            </b>
-                            <b>
-                                <li>Items that [OVERRIDE] CD to a fixed amount</li>
-                            </b>
-                            <b>
-                                <li>Modifiers that have the [CONSTANT] effect making loot unable to change their
-                                    Cooldown</li>
-                            </b>
-                        </ol>
-                        </p>
-                    </section>
-
-                    <section id="Global Cool Down">
-                        <h2>Global Cool Down</h2>
-                        <p>
-                            Global cool down (GCD) is the time you have to wait between using GCD abilities. Each
-                            ability has a seperate GCD when used
-                        <ul>
-                            <li>The minimum GCD for an ability with a non-zero GCD is 0.3s</li>
-                            <li>This system is common in MMORPG's. Other games might use notions like
-                                "startup/windup" and
-                                "recoveries" that usually prevent two actions overlapping eachother.</li>
-                        </ul>
-                        <h3 id="Global Cooldown Calculation Order">Global Cooldown Calculation Order</h3>
-                        <ol>
-                            <b>
-                                <li>Items that add GCD</li>
-                            </b>
-                            <b>
-                                <li>Items that multiply GCD</li>
-                            </b>
-                            <b>
-                                <li>Items that [OVERRIDE] GCD to a fixed amount</li>
-                            </b>
-                        </ol>
-
-                        </p>
-                    </section>
-
-                    <section id="Off Global Cool Down">
-                        <h2>Off Global Cool Down</h2>
-                        <p>
-                            Off Global cool down (oGCD) includes all defensive abilities and 0s GCD abilities. oGCD's
-                            can be used at any point in time regardless of non-0s <a href="#Global Cool Down">GCD</a>'s
-                        <ul>
-                            <li>oGCD attacks usually come from Modifiers that turn the GCD into a normal CoolDown</li>
-                            <li>oGCD's fully ignore GCD increases from items</li>
-                        </ul>
-                        </p>
-                        <h3 id="oGCD Length">oGCD Length</h3>
-                        <p>oGCD's usually have a hidden cooldown of 0.8s for performance reasons</p>
-                    </section>
-                    <!-- Navbox placeholder -->
+                </div>
+                <div style="padding: 8px">
+                    <div class="sidebar-placeholder"></div>
+                    <!-- Navbox -->
                     <div class="navbox-placeholder"></div>
-                </article>
-            </main>
-        </div>
+                </div>
+            </div>
+        </sidebar>
+        <!--end of sidebar-->
+
+        <!-- Main Content Area -->
+        <main>
+            <div class="window"
+                style="position: relative;z-index: 1;max-width: 100%;margin: 0 auto;height: fit-content;display: flex;flex-direction: column;">
+                <div class="title-bar">
+                    <div class="title-bar-text">Main Page</div>
+                    <div class="title-bar-controls">
+                        <button aria-label="Minimize"></button>
+                        <button aria-label="Maximize"></button>
+                        <button aria-label="Close"></button>
+                    </div>
+                </div>
+                <div class="field-border" style="padding: 8px">
+                    <!-- Main Article Content -->
+                    <article>
+                        <h1 class="article-title">System Mechanics</h1>
+
+                        <div class="article-meta">
+                            <b>These are general game mechanics that are useful to know</b>
+                        </div>
+                        
+                        <!-- Table of Contents -->
+                        <div class="toc">
+                            <div class="toc-title">Contents</div>
+                            <ol>
+                                <li><a href="#Dashing">Dashing</a>
+                                    <ol>
+                                        <li>
+                                            <a href="#GroundDash">Ground Dash</a>
+                                        </li>
+                                        <li>
+                                            <a href="#AirDash">Air Dash</a>
+                                        </li>
+                                    </ol>
+                                </li>
+                                <li><a href="#DASH TECH">Dash Tech</a>
+                                    <ol>
+                                        <li>
+                                            <a href="#Super Dash">Super Dash</a>
+                                        </li>
+                                        <li>
+                                            <a href="#Wave Dash">Wave Dash</a>
+                                        </li>
+                                        <li><a href="Extended Dashes">Extended Dashes</a></li>
+                                    </ol>
+                                </li>
+                                <li><a href="#Damage Calculation">Damage Calculation</a>
+                                    <ol>
+                                        <li><a href="#Strength Calculation Order">Strength Calculation Order</a>
+                                        </li>
+                                        <li><a href="#Damage Calculation Order">Damage Calculation Order</a></li>
+                                    </ol>
+                                </li>
+                                <li><a href="#Cooldown">Cooldown</a>
+                                    <ol>
+                                        <li><a href="#Cooldown Calculation Order">CD Calculation Order</a></li>
+                                    </ol>
+                                </li>
+                                <li><a href="#Global Cool Down">Global Cool Down (GCD)</a>
+                                <li><a href="#Global Cooldown Calculation Order">GCD Calculation Order</a></li>
+                                </li>
+                                <li><a href="#Off Global Cool Down">Off Global Cool Down (oGCD)</a>
+                                    <ol>
+                                        <li><a href="oGCD Length">oGCD Length</a></li>
+                                    </ol>
+                                </li>
+                            </ol>
+                        </div>
+
+
+                        <!-- Article Content -->
+                        <section id="Dashing">
+                            <h2>Dashing</h2>
+                            <p>Dashing is an omni-directional tool that will propel the player in any given
+                                direction
+                                relative to the camera</p>
+                            <ul>
+                                <li>Dashing will increase your character's [LINEAR_VELOCITY] attribute significantly
+                                </li>
+                                <li>Dashing on the ground and in the air has drastically different effects
+                                    <ul>
+                                        <li>the blue outline indicates that you cannot perform a dash</li>
+                                        <li>Note that despite being different dashes they share the same cooldown
+                                        </li>
+                                        <li>You must be on the ground for the DashCD to reset</li>
+                                    </ul>
+                                </li>
+
+                                <li>Dashing does in fact NOT give you invulnerability</li>
+                                <li>Neutral Dashing is performed by Dashing without pressing any directional inputs
+                                </li>
+                            </ul>
+                            <h3 id="GroundDash">GROUND DASH</h3>
+                            Ground Dash is performed when <b>INITIATING</b> a dash from the ground regardless of
+                            where the
+                            dash leads you.
+                            <ul>
+                                <li>By default Ground Dash's Cooldown is 0.8s
+                                    <ul>
+                                        <li>Ground Dashing off a ledge will prevent you from replenishing your Dash
+                                            CD
+                                            leaving you helpless in the air</li>
+                                    </ul>
+                                </li>
+                                <li>Ground Dash is heavily influenced by ground friction. Surfaces like [ICE] has
+                                    little to
+                                    no friction</li>
+                                <li>Neutral Ground Dash will always give you a forwards dash input</li>
+                            </ul>
+                            <h3 id="AirDash">AIR DASH</h3>
+                            AIR Dash is performed when <b>INITIATING</b> a dash from the air regardless of where the
+                            dash
+                            leads you.
+                            <ul>
+                                <li>Air Dashing covers much more distance than Ground Dashing due to the lack of air
+                                    friction
+                                    <ul>
+                                        <li>
+                                            Air Dash increases the ground state's DecelerationTime dramatically for
+                                            the
+                                            first 0.2s of activation. This knowledge is crucial to understanding the
+                                            timing
+                                            of the <a href="#Wave Dash">[WAVEDASH]</a>
+                                        </li>
+                                    </ul>
+                                </li>
+
+                                <li>
+                                    Air Dash doesn't have a Cooldown, you cannot dash until you reach a ground state
+                                </li>
+                                <li>Neutral Air Dash will make you dash where the camera is pointing regardless of
+                                    XYZ axis
+                                    <ul>
+                                        <li>
+                                            This implies that if you dash directly on the Y axis you will not cover
+                                            much
+                                            ground horizontally, but much more vertically.
+                                        </li>
+                                        <li>
+                                            Holding forwards before an Air Dash will favor horizontal velocity and
+                                            add a
+                                            forwards vector to your dash making it easier to <a
+                                                href="#Wave Dash">[WAVEDASH]</a> even if the camera
+                                            is facing the Y axis.
+                                        </li>
+                                    </ul>
+                                </li>
+                            </ul>
+                            <h2 id="DASH TECH">DASH TECH</h3>
+                                <p>
+                                    Dash Techs require a <a href="#Dashing">Dash</a> off cooldown to perform
+                                </p>
+                                <h3 id="Super Dash">Super Dash</h3>
+                                <p>To perform a Super Dash, initiate a Ground Dash and then jump before the dash
+                                    completes.
+                                    This technique launches you much farther than a regular running jump.</p>
+                                <p>Superdashes can be extended</p>
+
+                                <h3 id="Wave Dash">Wave Dash</h3>
+                                <p>To perform a wave dash, Air Dash diagonally into the ground and jump within 0.2s
+                                    of the
+                                    dash's initiation.</p>
+                                <p>To reach the highest speed of wavedashes you have to juggle having the right
+                                    angle and
+                                    timing your jump input as early as possible when touching the ground</p>
+                                <p>Wavedashes can be extended</p>
+
+                                <h3 id="Extended Dashes">Extended Dashes</h3>
+                                <p>
+                                    To perform an Extended Dash from a Ground Dash: wait 0.8 seconds after dashing
+                                    (when
+                                    your
+                                    dash comes off cooldown and your character becomes highlighted), then jump. This
+                                    preserves your superdash momentum while making your dash available again.
+                                </p>
+                                <p>All air dashes can be extended by simply dashing into the ground.</p>
+                        </section>
+                        <section id="Damage Calculation">
+                            <h2>Damage Calculation</h2>
+                            <p>There are a lot of abilities, Items, status effects and modifiers that can alter your
+                                damage.
+                                The order in which those changes occur can affect the final damage. When hovering
+                                over an
+                                ability or an Item in-game a tooltip will appear showing the final output of any
+                                changes
+                                made to the item.</p>
+
+                            <h3 id="Strength Calculation Order">Strength Calculation Order</h3>
+                            <p>Damage Bonuses from ability Modifiers purchased from M.A.I.D and items that directly
+                                affect
+                                abilities will be applied here</p>
+                            <ol>
+                                <li>
+                                    <h4>Base damage</h4>
+                                    <p>This is the damage written on the ability or item at which it was created</p>
+                                </li>
+                                <li>
+                                    <h4>Percent Bonus</h4>
+                                    <p>Items in this category are additive to eachother</p>
+                                    <ul>
+                                        <li>
+                                            <p>
+                                                Example Items will be added when I come up with more items
+                                            </p>
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <h4>Flat Bonus Items</h4>
+                                    <p>Items or abilities that increase your damage by a flat amount</p>
+                                    <b>
+                                        Example Items will be added when I come up with more items
+                                    </b>
+                                </li>
+                                <li>
+                                    <h4>[OVERWRITE] Items</h4>
+                                    <p>Items of this set will overwrite all previous damage calculations</p>
+                                    <b>
+                                        Example Items will be added when I come up with more items
+                                    </b>
+                                </li>
+                                <li>
+                                    <h4>Status Effects</h4>
+                                    <p>+% bonuses from buffs are added together seperately then multiplied onto the
+                                        current
+                                        number</p>
+                                    <ul>
+                                        <li>
+                                            <p>
+                                                Buffs will be listed here...
+                                            </p>
+                                        </li>
+                                        <li>
+                                            <p>
+                                                Buffs are applied to abilities/items before they are used. Once an
+                                                ability
+                                                is activated, the buff's damage bonus persists for the entire attack
+                                                duration,
+                                                even if the buff expires during the attack. However, if you apply a
+                                                buff
+                                                while
+                                                an ability or loot item is already attacking, it will not affect
+                                                that
+                                                ongoing
+                                                attack cycle.
+                                            </p>
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <h4>Levels</h4>
+                                    <p>+1% bonus for every level gained where level 0 is 0% bonus.</p>
+                                </li>
+                            </ol>
+                            <h3 id="Damage Calculation Order">Damage Calculation Order</h3>
+                            <p>The calculation for damage onHit. Each of these steps are multiplied on top of the
+                                previous
+                                step unless specified</p>
+                            <ol>
+                                <li>
+                                    <h4>Ability or item's strength based on it's adjusted values</h4>
+                                    <p>See <a href="#Strength Calculation Order">Strength Calculation Order</a></p>
+                                </li>
+                                <li>
+                                    <h4>Critical damage multiplier</h4>
+                                    <p>A critical hit will deal 100% more damage with a base 10% chance of crit
+                                        onHit</p>
+                                    <ul>
+                                        <li>
+                                            <b>
+                                                Example item of increasing crit damage
+                                            </b>
+                                        </li>
+                                        <li>
+                                            <b>
+                                                Your critical changce may be increased through items that provide
+                                                Luck,
+                                                where luck caps at 60%
+                                            </b>
+                                        </li>
+                                        <li>
+                                            <b>
+                                                Items from the [DECRYPTED] set will prevent you from hitting crits
+                                            </b>
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <h4>Debuff Status Effects</h4>
+                                    <p>+% bonuses from buffs are added together then multiply the damage after
+                                        everything
+                                        else</p>
+                                </li>
+                            </ol>
+
+                        </section>
+
+                        <section id="Cooldown">
+                            <h2>Cooldown</h2>
+                            <p>
+                                <b>Cooldown</b>(CD), mutually exclusive to <a href="#Global Cool Down">Global Cool
+                                    Down</a>,
+                                is the time required for abilities or items to be available again.
+                            <ul>
+                                <li>The minimum CD for loot that activates on a cooldown is 1s</li>
+                                <li>On cooldown resets, there is a 200ms delay between the reset proc and the actual
+                                    reset
+                                </li>
+                                <li>[CD REDUCTION ITEM] will not affect loot that cannot be affected by cooldown
+                                    resets
+                                    <ul>
+                                        <li>loot that cannot be affected will explicitly state so.</li>
+                                    </ul>
+                                </li>
+
+                            </ul>
+                            <h3 id="Cooldown Calculation Order">Cooldown Calculation Order</h3>
+                            <ol>
+                                <b>
+                                    <li>Items that add or substract cooldowns</li>
+                                </b>
+                                <b>
+                                    <li>Items that [OVERRIDE] CD to a fixed amount</li>
+                                </b>
+                                <b>
+                                    <li>Modifiers that have the [CONSTANT] effect making loot unable to change their
+                                        Cooldown</li>
+                                </b>
+                            </ol>
+                            </p>
+                        </section>
+
+                        <section id="Global Cool Down">
+                            <h2>Global Cool Down</h2>
+                            <p>
+                                Global cool down (GCD) is the time you have to wait between using GCD abilities.
+                                Each
+                                ability has a seperate GCD when used
+                            <ul>
+                                <li>The minimum GCD for an ability with a non-zero GCD is 0.3s</li>
+                                <li>This system is common in MMORPG's. Other games might use notions like
+                                    "startup/windup" and
+                                    "recoveries" that usually prevent two actions overlapping eachother.</li>
+                            </ul>
+                            <h3 id="Global Cooldown Calculation Order">Global Cooldown Calculation Order</h3>
+                            <ol>
+                                <b>
+                                    <li>Items that add GCD</li>
+                                </b>
+                                <b>
+                                    <li>Items that multiply GCD</li>
+                                </b>
+                                <b>
+                                    <li>Items that [OVERRIDE] GCD to a fixed amount</li>
+                                </b>
+                            </ol>
+
+                            </p>
+                        </section>
+
+                        <section id="Off Global Cool Down">
+                            <h2>Off Global Cool Down</h2>
+                            <p>
+                                Off Global cool down (oGCD) includes all defensive abilities and 0s GCD abilities.
+                                oGCD's
+                                can be used at any point in time regardless of non-0s <a
+                                    href="#Global Cool Down">GCD</a>'s
+                            <ul>
+                                <li>oGCD attacks usually come from Modifiers that turn the GCD into a normal
+                                    CoolDown</li>
+                                <li>oGCD's fully ignore GCD increases from items</li>
+                            </ul>
+                            </p>
+                            <h3 id="oGCD Length">oGCD Length</h3>
+                            <p>oGCD's usually have a hidden cooldown of 0.8s for performance reasons</p>
+                        </section>
+                        <!-- Navbox placeholder -->
+                        <div class="navbox-placeholder"></div>
+                    </article>
+
+                </div>
+            </div>
+
+        </main>
 
         <!-- Footer placeholder -->
         <div class="footer-placeholder"></div>
     </div>
-
+    <script> document.body.style.backgroundColor = "#4da6ff" </script>
     <script src="assets/js/template-loader.js"></script>
     <script src="assets/js/weirdcore.js"></script>
 </body>

@@ -15,10 +15,20 @@
     src: url(ms_sans_serif_bold.woff2) format("woff2")
 }
 
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     color: #222;
     font-family: Arial;
-    font-size: 12px
+    font-size: 12px;
 }
 
 .title-bar,
@@ -139,7 +149,8 @@ input[type=submit]:disabled {
 .window {
     background: silver;
     box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #dfdfdf, inset -2px -2px grey, inset 2px 2px #fff;
-    padding: 3px
+    padding: 3px;
+
 }
 
 .title-bar {
@@ -936,80 +947,12 @@ table>tbody>tr>* {
 /*
 From this standpoint this is css added by AKS
 */
-
-/* 
-==========================================
-   Color - Dark & Light Themes
-========================================== 
-*/
-body[data-theme="light"] {
-    --color-primary: #0078d7;
-    --color-primary-light: #4da6ff;
-    --color-primary-dark: #005a9e;
-    --color-secondary: #00b294;
-    --color-accent: #00b4ba;
-
-    --color-bg-main: #e6f3ff;
-    --color-bg-glass: rgba(255, 255, 255, 0.75);
-    --color-bg-sidebar: rgba(255, 255, 255, 0.85);
-    --color-bg-content: rgba(255, 255, 255, 0.9);
-
-    --color-text-primary: #1a1a1a;
-    --color-text-secondary: #4a4a4a;
-    --color-text-link: #0066cc;
-    --color-text-link-hover: #003d7a;
-
-    --color-border: rgba(0, 120, 215, 0.3);
-    --color-shadow: rgba(0, 120, 215, 0.15);
-}
-
-body[data-theme="light"]::before {
-    background: repeating-linear-gradient(0deg,
-            rgba(0, 0, 0, 0.02) 0px,
-            rgba(0, 0, 0, 0.02) 1px,
-            transparent 1px,
-            transparent 2px);
-}
-
-body[data-theme="dark"] {
-    --color-primary: #0099ff;
-    --color-primary-light: #33b3ff;
-    --color-primary-dark: #0066cc;
-    --color-secondary: #00d9b2;
-    --color-accent: #00b4ba;
-
-    --color-bg-main: #0a1628;
-    --color-bg-glass: rgba(16, 28, 45, 0.85);
-    --color-bg-sidebar: rgba(20, 35, 55, 0.9);
-    --color-bg-content: rgba(18, 30, 48, 0.95);
-
-    --color-text-primary: #e6f4ff;
-    --color-text-secondary: #99ccff;
-    --color-text-link: #33b3ff;
-    --color-text-link-hover: #66ccff;
-
-    --color-border: rgba(0, 153, 255, 0.4);
-    --color-shadow: rgba(0, 153, 255, 0.3);
-}
-
-body[data-theme="dark"]::before {
-    background-color: var(--color-bg-main);
-    background: repeating-linear-gradient(0deg,
-            rgba(0, 153, 255, 0.05) 0px,
-            rgba(0, 153, 255, 0.05) 1px,
-            transparent 1px,
-            transparent 2px);
-}
-
 .sticky-corner-item {
     position: fixed;
-    bottom: 20px;      
-    right: 20px;       
-    z-index: 9999;   
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
     color: white;
-
-    border-radius: 50px;
-    box-shadow: 0 0px 20px rgba(0, 0, 0, 0.2);
     font-family: sans-serif;
     text-decoration: none;
 }
@@ -1027,225 +970,62 @@ body[data-theme="dark"]::before {
         transform: translateY(4px);
     }
 }
+
 /* 
 ==========================================
    Sidebar Styles
 ========================================== 
 */
+
+/* Logo/Brand Section */
+.sidebar-logo {
+    text-align: center;
+    padding: 20px 5;
+    margin-bottom: 5px;
+}
+
+.logo-link {
+    text-decoration: none;
+    display: block;
+}
+
 .game-title {
-    font-size: 1.75rem;
-    font-weight: 700;
-    color: var(--color-primary);
+    font-size: 1rem;
+    padding-right: 10px;
+    padding-left: 10px;
+    color: black;
     margin-bottom: 4px;
     text-shadow:
-        2px 2px 0 var(--color-secondary),
+        2px 2px 0 darkcyan,
         3px 3px 0 rgba(0, 0, 0, 0.5);
     letter-spacing: 3px;
     text-transform: uppercase;
 }
 
-/* Logo/Brand Section */
-.sidebar-logo {
-    text-align: center;
-    padding: var(--spacing-medium) 0;
-    margin-bottom: var(--spacing-medium);
-    border-bottom: 3px solid var(--color-border);
+
+.game-tagline {
+    font-size: 0.85rem;
+    color: black;
+    font-style: italic;
+    letter-spacing: 1px;
 }
 
 /* 
 ==========================================
-   Navigation Box (Footer Navigation)
+Content Wrapper & Layout
 ========================================== 
 */
-
-.navbox {
-    width: 100%;
-    max-width: 800px;
+.container {
+    display: grid;
+    grid-template-columns: 206px auto;
+    grid-template-rows: 1fr auto;
+    grid-template-areas:
+        "sidebar main"
+        "footer  footer";
+    column-gap: 15px;
+    margin: 15px 0 0 0;
+    min-height: Calc(100vh - 15px);
 }
-
-.navbox th {
-    background: var(--color-primary);
-    color: var(--color-bg-main);
-    padding: var(--spacing-small) var(--spacing-medium);
-    font-weight: 700;
-    letter-spacing: 2px;
-}
-
-.navbox-header {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    position: relative;
-}
-
-.navbox-actions {
-    position: absolute;
-    right: 0;
-    font-size: 0.8em;
-    text-transform: none;
-    letter-spacing: normal;
-}
-
-.navbox-actions a {
-    color: var(--color-bg-main);
-    text-decoration: none;
-    opacity: 0.8;
-    border: none;
-}
-
-.navbox-actions a:hover {
-    opacity: 1;
-    text-decoration: underline;
-}
-
-.navbox-title {
-    font-size: 1.1em;
-}
-
-.navbox-title a {
-    color: var(--color-bg-main);
-    text-decoration: none;
-    border: none;
-}
-
-.navbox-title a:hover {
-    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
-}
-
-.navbox-content {
-    text-align: center;
-    padding: var(--spacing-medium);
-    border-bottom: 2px solid var(--color-border);
-}
-
-.navbox-content:last-child {
-    border-bottom: none;
-}
-
-.navbox-item {
-    display: inline-block;
-    margin: var(--spacing-small);
-    text-align: center;
-    vertical-align: top;
-}
-
-.navbox-figure {
-    margin: 0 0 4px 0;
-    display: block;
-}
-
-.navbox-figure img {
-    display: block;
-    margin: 0 auto;
-    border-radius: var(--border-radius);
-    transition: none;
-}
-
-/* 3D spinning loot icon */
-.navbox-item-loot .navbox-figure img {
-    animation: spin3d 3s linear infinite;
-    transform-style: preserve-3d;
-}
-
-@keyframes spin3d {
-    0% {
-        transform: rotateY(0deg);
-    }
-
-    100% {
-        transform: rotateY(360deg);
-    }
-}
-
-
-.navbox-item a {
-    color: var(--color-text-link);
-    text-decoration: none;
-    border: none;
-}
-
-.navbox-item a:hover img {
-    transform: scale(1.1);
-    box-shadow: 0 0 15px var(--color-shadow);
-}
-
-.navbox-label {
-    text-align: center;
-    margin: auto;
-    width: 80px;
-    line-height: 1.1em;
-    font-size: 0.9em;
-    white-space: nowrap;
-    font-weight: 700;
-    color: var(--color-text-primary);
-}
-
-.navbox-item a:hover .navbox-label {
-    color: var(--color-primary);
-    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.3);
-}
-
-/* Responsive adjustments for navbox */
-@media (max-width: 800px) {
-    .navbox {
-        max-width: 100%;
-    }
-
-    .navbox-item {
-        margin: var(--spacing-small) 5px;
-    }
-
-    .navbox-label {
-        font-size: 0.8em;
-        width: 60px;
-    }
-
-    .navbox-figure img {
-        width: 40px !important;
-        height: auto !important;
-    }
-}
-
-/* 
-==========================================
-    Footer Styles
-========================================== 
-*/
-
-.article-footer {
-    margin-top: var(--spacing-large);
-    padding-top: var(--spacing-medium);
-    border-top: 1px solid var(--color-border);
-}
-
-.article-categories {
-    font-size: 0.875rem;
-    color: var(--color-text-secondary);
-}
-
-.article-categories a {
-    color: var(--color-text-link);
-    text-decoration: none;
-}
-
-.article-categories a:hover {
-    text-decoration: underline;
-}
-
-/* 
-==========================================
-   Content Wrapper & Layout
-========================================== 
-*/
-
-.content-wrapper {
-    display: flex;
-    gap: var(--spacing-large);
-    flex: 1;
-    padding: 0 var(--spacing-medium);
-    margin-bottom: var(--spacing-large);
-}
-
 
 /* 
 ========================================
@@ -1483,4 +1263,142 @@ body.flash-effect {
     color: #8000ff;
     font-size: clamp(1.9rem, 4.8vw, 3.8rem);
     animation-duration: 13s;
+}
+
+/* 
+==========================================
+   Table of Contents
+========================================== 
+*/
+
+
+.toc-title {
+    font-weight: 700;
+    font-size: 1rem;
+    color: black;
+    margin-bottom: 8px;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.5);
+}
+
+.toc {
+    page-break-before: avoid;
+    page-break-after: avoid;
+    background: none;
+    border: 0;
+    display: table;
+    padding: 7px;
+    border: 1px solid black;
+    box-shadow:  1px 1px 0 rgba(0, 0, 0, 0.5);
+}
+
+.toc a {
+    border: 0;
+    font-weight: normal
+}
+
+.toc>ul>li {
+    margin-bottom: 4px;
+    font-weight: bold
+}
+
+.toc ul {
+    margin: 0;
+    list-style: none
+}
+
+.toc ul ul {
+    padding-left: 30px
+}
+
+.toc li.toclevel-1>a {
+    font-size: 12p;
+    font-weight: bold
+}
+
+.toc a:hover {
+    text-decoration: none;
+}
+
+/* 
+==========================================
+Article Content
+========================================== 
+*/
+
+article {
+    padding: 20px;
+    font-size: 1rem;
+}
+
+article h2 {
+    font-size: 1.5rem;
+    color: black;
+    margin: 24px 0 16px 0;
+    padding-bottom: 8px;
+    border-bottom: 3px solid black;
+    text-transform: uppercase;
+    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.5);
+}
+
+article h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: black;
+    margin: 16px 0 8px 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.5);
+}
+
+article p {
+    margin-bottom: 16px;
+    text-align: justify;
+}
+
+article ul,
+article ol {
+    margin-left: 24px;
+    margin-bottom: 12px;
+}
+
+article li {
+    
+    margin-bottom: 8px;
+}
+
+article a {
+    color: rgb(2, 62, 107);
+}
+
+article a:hover {
+    color: rgb(5, 93, 63);
+    background-blend-mode: overlay;
+    border-bottom-color: rgb(5, 93, 63);
+}
+
+.article-meta {
+    font-size: 0.875rem;
+    color: grey;
+    margin-bottom: 25px;
+    font-style: italic;
+}
+
+.article-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: black;
+    margin-bottom: 4px;
+    border-bottom: 2px solid black;
+    padding-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5);
+}
+
+
+.article section {
+    margin-bottom: 24px;
 }
