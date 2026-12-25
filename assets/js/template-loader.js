@@ -20,7 +20,8 @@ class TemplateLoader {
         await Promise.all([
             this.loadComponent('.sidebar-placeholder', 'includes/sidebar.html'),
             this.loadComponent('.footer-placeholder', 'includes/footer.html'),
-            this.loadComponent('.navbox-placeholder', 'includes/navbox.html')
+            this.loadComponent('.navbox-placeholder', 'includes/navbox.html'),
+            this.loadComponent('.musicButton', 'includes/musicButton.html')
         ]);
 
         // Initialize theme toggle after sidebar loads

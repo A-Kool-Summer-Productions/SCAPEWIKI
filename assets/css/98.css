@@ -1022,6 +1022,9 @@ Content Wrapper & Layout
     grid-template-areas:
         "sidebar main"
         "footer  footer";
+    padding-bottom: 10px;
+    padding-right: 20px;
+    padding-left: 5px;
     column-gap: 15px;
     margin: 15px 0 0 0;
     min-height: Calc(100vh - 15px);
@@ -1533,4 +1536,160 @@ article b {
 .tip-box b {
     display: block;
     margin-bottom: 5px;
+}
+
+
+/* 
+==========================================
+   STATUS EFFECT TABLES
+========================================== 
+*/
+
+.bufftable {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: normal;
+    margin: 16px 0 24px;
+}
+
+.bufftable th {
+    text-align: left;
+    padding: 8px 10px;
+    font-weight: bold;
+}
+
+.bufftable td {
+    padding: 8px 10px;
+    border: 1px solid #aaa;
+    vertical-align: top;
+    line-height: 1.5;
+}
+
+.bufftable tbody tr:nth-child(even) {
+    background-color: #ededed;
+}
+
+.bufftable tbody tr:hover {
+    background-color: #dcecff;
+}
+
+.bufftable-buffs th:first-child,
+.bufftable-debuffs th:first-child {
+    width: 20%;
+}
+
+.bufftable th:last-child {
+    width: 110px;
+}
+
+@media (max-width: 768px) {
+    .bufftable {
+        font-size: 11px;
+    }
+
+    .bufftable th,
+    .bufftable td {
+        padding: 6px;
+    }
+
+    .bufftable th:first-child {
+        width: auto;
+    }
+}
+
+/* 
+==========================================
+   TOOLTIPS
+========================================== 
+*/
+.tooltip {
+    position: relative;
+    display: inline-block;
+    cursor: help;
+    border-bottom: 1px dotted #000;
+}
+
+.tooltip .tooltiptext {
+    visibility: hidden;
+    opacity: 0;
+    position: absolute;
+    z-index: 9999;
+    bottom: 130%;
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 240px;
+    max-width: 300px;
+    white-space: normal;
+    text-align: left;
+    background: silver;
+    color: #000;
+    font-family: "Pixelated MS Sans Serif", Arial;
+    font-size: 11px;
+    line-height: 1.4;
+    padding: 0;
+    border: 1px solid #000;
+    box-shadow:
+        inset -1px -1px #0a0a0a,
+        inset 1px 1px #dfdfdf,
+        inset -2px -2px grey,
+        inset 2px 2px #fff;
+    pointer-events: none;
+    transition: opacity 0.15s, visibility 0.15s;
+}
+
+.tooltip .tooltiptext>strong:first-child {
+    display: block;
+    background: linear-gradient(90deg, navy, #1084d0);
+    color: #fff;
+    font-weight: 700;
+    padding: 3px 4px;
+    margin: 0;
+    letter-spacing: 0;
+}
+
+.tooltip .tooltiptext>strong:first-child+.status-icon,
+.tooltip .status-icon {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    vertical-align: middle;
+    margin-right: 4px;
+    image-rendering: pixelated;
+}
+
+.tooltip .tooltiptext .tooltiptext-description {
+    display: block;
+    padding: 4px 6px 0;
+    color: #000;
+    font-style: normal;
+}
+
+.tooltip .tooltiptext .hr {
+    display: block;
+    height: 1px;
+    margin: 6px 4px;
+    background: grey;
+    box-shadow: 0 1px 0 #fff;
+}
+
+.tooltip .tooltiptext>strong:last-of-type {
+    display: block;
+    padding: 4px 6px;
+}
+
+.tooltip .tooltiptext::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -6px;
+    border-width: 6px;
+    border-style: solid;
+    border-color: silver transparent transparent transparent;
+    filter: drop-shadow(0 1px 0 #000);
+}
+
+.tooltip:hover .tooltiptext {
+    visibility: visible;
+    opacity: 1;
 }
