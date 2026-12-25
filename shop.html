@@ -10,48 +10,92 @@
 </head>
 
 <body>
-    <!-- Weirdcore Background Elements -->
-    <div class="weirdcore-container">
-        <div class="weirdcore-text" data-text="REMEMBER">REMEMBER</div>
-        <div class="weirdcore-text" data-text="YOU ARE HERE">YOU ARE HERE</div>
-        <div class="weirdcore-text" data-text="WAKE UP">WAKE UP</div>
-        <div class="weirdcore-text" data-text="DON'T FORGET">DON'T FORGET</div>
-        <div class="weirdcore-text" data-text="IT'S WATCHING">IT'S WATCHING</div>
-    </div>
+    <!-- Page Container -->
+    <div class="container">
 
-    <div class="page-container">
-        <!-- Main Content Area -->
-        <div class="content-wrapper">
-            <!-- Sidebar placeholder -->
-            <div class="sidebar-placeholder"></div>
+        <!-- Sidebar -->
+        <sidebar>
+            <div class="window"
+                style="position: relative;z-index: 1;max-width: 100vh;margin: 0 auto;display: flex;flex-direction: column;position: sticky;bottom: 10px;top: 8px;">
 
-            <!-- Main Article Content -->
-            <main class="main-content">
-                <article class="wiki-article">
-                    <h1 class="article-title">Shop</h1>
-
-                    <div class="article-meta">
-                        <b>🚧 This page is currently under construction 🚧</b>
+                <div class="title-bar">
+                    <div class="title-bar-text">Game Title</div>
+                    <div class="title-bar-controls">
+                        <button aria-label="Minimize"></button>
+                        <button aria-label="Maximize"></button>
+                        <button aria-label="Close"></button>
                     </div>
+                </div>
 
-                    <!-- Article Content -->
-                    <section id="introduction">
-                        <h2>Work in Progress</h2>
-                        <p>This page is being actively developed. Check back soon for more information about the Shop mechanics.</p>
-                    </section>
+                <div style="padding: 8px">
+                    <div class="sidebar-placeholder"></div>
 
-                    <!-- Navbox placeholder -->
+                    <!-- Navbox -->
                     <div class="navbox-placeholder"></div>
-                </article>
-            </main>
-        </div>
+                </div>
+            </div>
+        </sidebar>
+        <!-- End of Sidebar -->
 
-        <!-- Footer placeholder -->
+
+        <!-- Main Content -->
+        <main>
+            <div class="window"
+                style="position: relative;z-index: 1;max-width: 100%;margin: 0 auto;height: fit-content;display: flex;flex-direction: column;">
+
+                <div class="title-bar">
+                    <div class="title-bar-text">Main Page</div>
+                    <div class="title-bar-controls">
+                        <button aria-label="Minimize"></button>
+                        <button aria-label="Maximize"></button>
+                        <button aria-label="Close"></button>
+                    </div>
+                </div>
+
+                <div class="field-border" style="padding: 8px">
+
+                    <!-- Main Article Content -->
+                    <article>
+
+                        <h1 class="article-title">Shop</h1>
+
+                        <div class="article-meta">
+                            <b>🚧 This page is currently under construction 🚧</b>
+                        </div>
+
+                        <!-- Article Content -->
+                        <section id="introduction">
+                            <h2>Work in Progress</h2>
+
+                            <p>
+                                This page is being actively developed. Check back soon for
+                                more information about the Shop mechanics.
+                            </p>
+                        </section>
+
+                        <!-- Navbox placeholder -->
+                        <div class="navbox-placeholder"></div>
+
+                    </article>
+                    <!-- End of Main Article Content -->
+
+                </div>
+            </div>
+        </main>
+        <!-- End of Main Content -->
+
+
+        <!-- Footer -->
         <div class="footer-placeholder"></div>
+
     </div>
+
+    <script>
+        document.body.style.backgroundColor = "#4da6ff";
+    </script>
 
     <script src="assets/js/template-loader.js"></script>
     <script src="assets/js/weirdcore.js"></script>
-</body>
 
+</body>
 </html>
