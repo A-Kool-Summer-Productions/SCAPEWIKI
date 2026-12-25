@@ -14,7 +14,8 @@
 
         <!-- Sidebar -->
         <sidebar>
-            <div class="window" style="position: relative; z-index: 1; max-width: 100vh; margin: 0 auto; display: flex; flex-direction: column; position: sticky; bottom: 10px; top: 8px;">
+            <div class="window"
+                style="position: relative; z-index: 1; max-width: 100vh; margin: 0 auto; display: flex; flex-direction: column; position: sticky; bottom: 10px; top: 8px;">
                 <div class="title-bar">
                     <div class="title-bar-text">Game Title</div>
                     <div class="title-bar-controls">
@@ -34,7 +35,8 @@
 
         <!-- Main Content Area -->
         <main>
-            <div class="window" style="position: relative; z-index: 1; max-width: 100%; margin: 0 auto; height: fit-content; display: flex; flex-direction: column;">
+            <div class="window"
+                style="position: relative; z-index: 1; max-width: 100%; margin: 0 auto; height: fit-content; display: flex; flex-direction: column;">
 
                 <div class="title-bar">
                     <div class="title-bar-text">Loot</div>
@@ -95,36 +97,39 @@
 
                         <section id="Data Storage">
                             <h2>Data storages</h2>
+                            <p>
+
+                                There are five different types of DataStores:
+                                FDD,
+                                ROM <img src="assets/images/icons/CD.png" alt="Loot" width="15" height="15"
+                                    onerror="this.style.display='none'">,
+                                HDD <img src="assets/images/icons/Loot.png" alt="Loot" width="15" height="15"
+                                    onerror="this.style.display='none'">,
+                                RAM,
+                                SSD,
+                                and CLOUD
+                            </p>
+
+                            <p>
+                                What storage type you get is completely random. There are ways to spend in-game
+                                currency at the <a href="./shop.html">Shop</a> to select a specific Storage type
+                                in the next arena
+                            </p>
+
+                            <p>
+                                Each Storage type will hold unique loot sets with some sets overlapping multiple
+                                storages
                             <ul>
                                 <li>
-                                    There are five different types of DataStores:
-                                    FDD,
-                                    ROM <img src="assets/images/icons/CD.png" alt="Loot" width="15" height="15"
-                                        onerror="this.style.display='none'">,
-                                    HDD <img src="assets/images/icons/Loot.png" alt="Loot" width="15" height="15"
-                                        onerror="this.style.display='none'">,
-                                    RAM,
-                                    SSD,
-                                    and CLOUD
+                                    There are special types of Storages that will have a unique predetermined
+                                    selection of items unlocked via [CORRUPTED] mode only acessible from
+                                    overriding at the <a href="./shop.html">Shop</a>
                                 </li>
-                                <li>
-                                    What storage type you get is completely random. There are ways to spend in-game
-                                    currency at the <a href="./shop.html">Shop</a> to select a specific Storage type
-                                    in the next arena
-                                </li>
-                                <li>
-                                    Each Storage type will hold unique loot sets with some sets overlapping multiple
-                                    storages
-                                    <ul>
-                                        <li>
-                                            There are special types of Storages that will have a unique predetermined
-                                            selection of items unlocked via [CORRUPTED] mode only acessible from
-                                            overriding at the <a href="./shop.html">Shop</a>
-                                        </li>
-                                        <li>E.g. VRAM, CD-ROM, Blu-ray, M.2 NVMe</li>
-                                    </ul>
-                                </li>
+                                <li>E.g. VRAM, CD-ROM, Blu-ray, M.2 NVMe</li>
                             </ul>
+                            </p>
+
+
                         </section>
 
                         <section id="party size">
@@ -134,26 +139,29 @@
                                 always have 6 randomly generated loot to pick from, The next Storages will contain a
                                 specified number based on the party size:
                             </p>
-                            <table class="horizontal-table">
-                                <tr>
-                                    <th>Team Size</th>
-                                    <td>1</td>
-                                    <td>2</td>
-                                    <td>3</td>
-                                    <td>4</td>
-                                    <td>5</td>
-                                    <td>6</td>
-                                </tr>
-                                <tr>
-                                    <th>Pool Size</th>
-                                    <td>3</td>
-                                    <td>4</td>
-                                    <td>4</td>
-                                    <td>5</td>
-                                    <td>6</td>
-                                    <td>7</td>
-                                </tr>
-                            </table>
+                            <div class="field-border-disabled" style="max-width: fit-content;">
+                                <table>
+                                    <tr>
+                                        <th>Team Size</th>
+                                        <td>1</td>
+                                        <td>2</td>
+                                        <td>3</td>
+                                        <td>4</td>
+                                        <td>5</td>
+                                        <td>6</td>
+                                    </tr>
+
+                                    <tr>
+                                        <th>Pool Size</th>
+                                        <td>3</td>
+                                        <td>4</td>
+                                        <td>4</td>
+                                        <td>5</td>
+                                        <td>6</td>
+                                        <td>7</td>
+                                    </tr>
+                                </table>
+                            </div>
                         </section>
 
                         <!--
@@ -183,7 +191,7 @@
 
                         <section id="Loot Items List">
                             <h2>Loot Items List</h2>
-
+                            <!--SetList Start-->
                             <h3 id="OVERRIDE set">
                                 Override Set
                                 <img src="assets/images/icons/loot.png" alt="Loot" width="30" height="30"
@@ -191,151 +199,178 @@
                                 <img src="assets/images/icons/CD.png" alt="Loot" width="30" height="30"
                                     onerror="this.style.display='none'">
                             </h3>
-                            <table class="horizontal-table">
-                                <tr>
-                                    <th>Icon</th>
-                                    <th>Name</th>
-                                    <th>Description</th>
-                                </tr>
-                                <tr>
-                                    <td>
-                                        <img src="" alt="Loot" width="50" height="50"
-                                            onerror="this.style.display='none'">No image
-                                    </td>
-                                    <td>Overclocked RAM Stick</td>
-                                    <td>
-                                        When afflicted by 2 different buffs consume them and receive the
-                                        <span class="tooltip" data-status="Overclocked">
-                                            Overclocked
-                                            <span class="tooltiptext">
-                                                
-                                                <strong>
-                                                    <img src="assets/images/icons/cloudstrike_icon.png" alt=""
-                                                    class="status-icon">
+                            <div class="field-border" style="width: fit-content;">
+                                <table class="set-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Icon</th>
+                                            <th>Name</th>
+                                            <th>Description</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>
+                                                <img src="" alt="Loot" width="50" height="50"
+                                                    onerror="this.style.display='none'">No image
+                                            </td>
+                                            <td>Overclocked RAM Stick</td>
+                                            <td>
+                                                When afflicted by 2 different buffs consume them and receive the
+                                                <span class="tooltip" data-status="Overclocked">
                                                     Overclocked
-                                                </strong>
-                                                <span class="tooltiptext-description">
-                                                    All GCDs are shortened by 20% and deal 10% extra damage when
-                                                    mid-air<br>
-                                                    <strong>Cannot receive other buffs while active. Cannot be
-                                                        refreshed until it expires.</strong>
+                                                    <span class="tooltiptext">
+                                                        <strong>
+                                                            <img src="assets/images/icons/cloudstrike_icon.png" alt=""
+                                                                class="status-icon">
+                                                            Overclocked
+                                                        </strong>
+                                                        <span class="tooltiptext-description">
+                                                            All GCDs are shortened by 20% and deal 10% extra damage when
+                                                            mid-air<br>
+                                                            <strong>Cannot receive other buffs while active. Cannot be
+                                                                refreshed until it expires.</strong>
+                                                        </span>
+                                                        <span class="hr">
+                                                        </span>
+                                                        <strong>
+                                                            Duration: 7 seconds
+                                                        </strong>
+                                                    </span>
                                                 </span>
-                                                <span class="hr"></span>
-                                                <strong>Duration</strong>: 7 seconds
-                                            </span>
-                                        </span> buff
-                                    </td>
-                                </tr>
-                            </table>
+                                                buff
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <!--SetList End-->
 
+                            <!--SetList Start-->
                             <h3 id="Blue Screen set">
                                 Blue Screen Set
                                 <img src="assets/images/icons/loot.png" alt="Loot" width="30" height="30"
                                     onerror="this.style.display='none'">
                             </h3>
-                            <table class="horizontal-table">
-                                <tr>
-                                    <th>Icon</th>
-                                    <th>Name</th>
-                                    <th>Description</th>
-                                </tr>
-                                <tr>
-                                    <td>
-                                        <img src="" alt="Loot" width="50" height="50"
-                                            onerror="this.style.display='none'">No image
-                                    </td>
-                                    <td>Frozen Footer</td>
-                                    <td>all abilities deal +25% damage when standing on [ICE]</td>
-                                </tr>
-                            </table>
 
+                            <div class="field-border" style="width: fit-content;">
+                                <table class="set-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Icon</th>
+                                            <th>Name</th>
+                                            <th>Description</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>
+                                                <img src="" alt="Loot" width="50" height="50"
+                                                    onerror="this.style.display='none'">No image
+                                            </td>
+                                            <td>Frozen Footer</td>
+                                            <td>all abilities deal +25% damage when standing on [ICE]</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <!--SetList End-->
+
+                            <!--SetList Start-->
                             <h3 id="SkyScraping set">
                                 Sky Scraping Set
                                 <img src="assets/images/icons/loot.png" alt="Loot" width="30" height="30"
                                     onerror="this.style.display='none'">
                             </h3>
-                            <table class="horizontal-table">
-                                <tr>
-                                    <th>Icon</th>
-                                    <th>Name</th>
-                                    <th>Description</th>
-                                </tr>
-                                <tr>
-                                    <td>
-                                        <img src="" alt="Loot" width="50" height="50"
-                                            onerror="this.style.display='none'">No image
-                                    </td>
-                                    <td>Mary's Umbrella</td>
-                                    <td>Gain the ability to float by holding the jump button mid-air.</td>
-                                </tr>
-                                <tr>
-                                    <td>
-                                        <img src="" alt="Loot" width="50" height="50"
-                                            onerror="this.style.display='none'">No image
-                                    </td>
-                                    <td>Cloud_Strike in a bottle</td>
-                                    <td>Every 20 seconds, your Air Dashes now grant CloudStrike for x seconds.</td>
-                                </tr>
-                                <tr>
-                                    <td>
-                                        <img src="" alt="Loot" width="50" height="50"
-                                            onerror="this.style.display='none'">No image
-                                    </td>
-                                    <td>Angel's Clock</td>
-                                    <td>After being mid-air for 3 seconds, your Specials deal 40% more damage.</td>
-                                </tr>
-                                <tr>
-                                    <td>
-                                        <img src="" alt="Loot" width="50" height="50"
-                                            onerror="this.style.display='none'">No image
-                                    </td>
-                                    <td>Broken Altimeter</td>
-                                    <td>
-                                        Your damage scales with how far you are from any ground, starting at 0.75x
-                                        and increasing up to 2x.
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>
-                                        <img src="" alt="Loot" width="50" height="50"
-                                            onerror="this.style.display='none'">No image
-                                    </td>
-                                    <td>Pegasus's Feather</td>
-                                    <td>
-                                        Deal an additional 60 damage to enemies when you use an ability with a
-                                        cooldown Mid-Air
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>
-                                        <img src="" alt="Loot" width="50" height="50"
-                                            onerror="this.style.display='none'">No image
-                                    </td>
-                                    <td>Bee's Stinger</td>
-                                    <td>Your Secondary's GCD becomes 0.5s. But It's damage is reduced by 60%</td>
-                                </tr>
-                                <tr>
-                                    <td>
-                                        <img src="" alt="Loot" width="50" height="50"
-                                            onerror="this.style.display='none'">No image
-                                    </td>
-                                    <td>Thunder's Calling</td>
-                                    <td>
-                                        Charge thunder while mid-air. Upon landing, discharge it to all nearby
-                                        enemies.
-                                        <p style="font-style: oblique">damage and range scale with time spent
-                                            airborne.</p>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>
-                                        <img src="" alt="Loot" width="50" height="50"
-                                            onerror="this.style.display='none'">No image
-                                    </td>
-                                    <td>Item 8</td>
-                                    <td>TBD</td>
-                                </tr>
-                            </table>
+                            <div class="field-border" style="width: fit-content;">
+                                <table class="set-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Icon</th>
+                                            <th>Name</th>
+                                            <th>Description</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>
+                                                <img src="" alt="Loot" width="50" height="50"
+                                                    onerror="this.style.display='none'">No image
+                                            </td>
+                                            <td>Mary's Umbrella</td>
+                                            <td>Gain the ability to float by holding the jump button mid-air.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <img src="" alt="Loot" width="50" height="50"
+                                                    onerror="this.style.display='none'">No image
+                                            </td>
+                                            <td>Cloud_Strike in a bottle</td>
+                                            <td>Every 20 seconds, your Air Dashes now grant CloudStrike for x seconds.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <img src="" alt="Loot" width="50" height="50"
+                                                    onerror="this.style.display='none'">No image
+                                            </td>
+                                            <td>Angel's Clock</td>
+                                            <td>After being mid-air for 3 seconds, your Specials deal 40% more damage.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <img src="" alt="Loot" width="50" height="50"
+                                                    onerror="this.style.display='none'">No image
+                                            </td>
+                                            <td>Broken Altimeter</td>
+                                            <td>
+                                                Your damage scales with how far you are from any ground, starting at 0.75x
+                                                and increasing up to 2x.
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <img src="" alt="Loot" width="50" height="50"
+                                                    onerror="this.style.display='none'">No image
+                                            </td>
+                                            <td>Pegasus's Feather</td>
+                                            <td>
+                                                Deal an additional 60 damage to enemies when you use an ability with a
+                                                cooldown Mid-Air
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <img src="" alt="Loot" width="50" height="50"
+                                                    onerror="this.style.display='none'">No image
+                                            </td>
+                                            <td>Bee's Stinger</td>
+                                            <td>Your Secondary's GCD becomes 0.5s. But It's damage is reduced by 60%</td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <img src="" alt="Loot" width="50" height="50"
+                                                    onerror="this.style.display='none'">No image
+                                            </td>
+                                            <td>Thunder's Calling</td>
+                                            <td>
+                                                Charge thunder while mid-air. Upon landing, discharge it to all nearby
+                                                enemies.
+                                                <p style="font-style: oblique">damage and range scale with time spent
+                                                    airborne.</p>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <img src="" alt="Loot" width="50" height="50"
+                                                    onerror="this.style.display='none'">No image
+                                            </td>
+                                            <td>Item 8</td>
+                                            <td>TBD</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <!--SetList End-->
                         </section>
 
                         <!-- Navbox placeholder -->
@@ -360,4 +395,5 @@
     <script src="assets/js/weirdcore.js"></script>
 
 </body>
+
 </html>

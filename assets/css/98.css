@@ -1599,6 +1599,38 @@ article b {
 
 /* 
 ==========================================
+   ITEM SET TABLES
+========================================== 
+*/
+
+.set-table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: normal;
+
+}
+
+.set-table th {
+    text-align: left;
+    font-weight: bold;
+}
+
+.set-table td {
+    border: 1px solid #aaaaaa;
+    vertical-align: top;
+    line-height: 1.5;
+}
+
+.set-table tbody tr:nth-child(even) {
+    background-color: #ededed;
+}
+
+.set-table tbody tr:hover {
+    background-color: #dcecff;
+}
+
+/* 
+==========================================
    TOOLTIPS
 ========================================== 
 */
