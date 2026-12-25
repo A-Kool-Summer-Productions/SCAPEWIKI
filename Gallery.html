@@ -10,52 +10,80 @@
 </head>
 
 <body>
-    <!-- Weirdcore Background Elements -->
-    <div class="weirdcore-container">
-        <div class="weirdcore-text" data-text="REMEMBER">REMEMBER</div>
-        <div class="weirdcore-text" data-text="YOU ARE HERE">YOU ARE HERE</div>
-        <div class="weirdcore-text" data-text="WAKE UP">WAKE UP</div>
-        <div class="weirdcore-text" data-text="DON'T FORGET">DON'T FORGET</div>
-        <div class="weirdcore-text" data-text="IT'S WATCHING">IT'S WATCHING</div>
-    </div>
 
-    <div class="page-container">
+
+    <div class="container">
         <!-- Main Content Area -->
-        <div class="content-wrapper">
-            <!-- Sidebar placeholder -->
-            <div class="sidebar-placeholder"></div>
 
-            <!-- Main Article Content -->
-            <main class="main-content">
-                <article class="wiki-article">
-                    <h1 class="article-title">Gallery</h1>
-
-                    <!-- Article Content -->
-                    <section id="concept-art">
-                        <h2>Concept Art</h2>
-                        <div class="gallery-grid"></div>
-                    </section>
-
-                    <!-- Lightbox -->
-                    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
-                        <button class="lightbox-close" onclick="closeLightbox()">&#x2715;</button>
-                        <img class="lightbox-img" id="lightbox-img" src="" alt="">
-                        <div class="lightbox-caption" id="lightbox-caption"></div>
+        <!-- Sidebar -->
+        <sidebar>
+            <div class="window" style="position: relative;z-index: 1;max-width: 100vh;margin: 0 auto;display: flex;flex-direction: column;position: sticky;
+    bottom: 10px; 
+    top: 8px;">
+                <div class="title-bar">
+                    <div class="title-bar-text">Game Title</div>
+                    <div class="title-bar-controls">
+                        <button aria-label="Minimize"></button>
+                        <button aria-label="Maximize"></button>
+                        <button aria-label="Close"></button>
                     </div>
-
-                    <!-- Navbox placeholder -->
+                </div>
+                <div style="padding: 8px">
+                    <div class="sidebar-placeholder"></div>
+                    <!-- Navbox -->
                     <div class="navbox-placeholder"></div>
-                </article>
-            </main>
-        </div>
+                </div>
+            </div>
+        </sidebar>
+        <!--end of sidebar-->
+
+        <!-- Main Article Content -->
+        <main>
+            <div class="window"
+                style="position: relative;z-index: 1;max-width: 100%;margin: 0 auto;height: fit-content;display: flex;flex-direction: column;">
+                <div class="title-bar">
+                    <div class="title-bar-text">Main Page</div>
+                    <div class="title-bar-controls">
+                        <button aria-label="Minimize"></button>
+                        <button aria-label="Maximize"></button>
+                        <button aria-label="Close"></button>
+                    </div>
+                </div>
+                <div class="field-border" style="padding: 8px">
+                    <!-- Main Article Content -->
+                    <main>
+                        <article>
+                            <h1 class="article-title">Gallery</h1>
+
+                            <!-- Article Content -->
+                            <section id="concept-art">
+                                <h2>Concept Art</h2>
+                                <div class="gallery-grid"></div>
+                            </section>
+
+                            <!-- Lightbox -->
+                            <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+                                <button class="lightbox-close" onclick="closeLightbox()">&#x2715;</button>
+                                <img class="lightbox-img" id="lightbox-img" src="" alt="">
+                                <div class="lightbox-caption" id="lightbox-caption"></div>
+                            </div>
+
+                        </article>
+                    </main>
+                    <!-- End of Main Article Content -->
+                </div>
+            </div>
+        </main>
+
 
         <!-- Footer placeholder -->
         <div class="footer-placeholder"></div>
     </div>
-
+    <div class="musicButton"></div>
+    <script> document.body.style.backgroundColor = "#4da6ff" </script>
     <script src="assets/js/template-loader.js"></script>
-    <script src="assets/js/weirdcore.js"></script>
     <script src="assets/js/gallery-loader.js"></script>
+    <script src="assets/js/weirdcore.js"></script>
 </body>
 
 </html>

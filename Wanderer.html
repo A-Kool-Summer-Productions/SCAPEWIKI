@@ -10,235 +10,275 @@
 </head>
 
 <body>
-    <!-- Weirdcore Background Elements -->
-    <div class="weirdcore-container">
-        <div class="weirdcore-text" data-text="REMEMBER">THE STARS ALIGN</div>
-        <div class="weirdcore-text" data-text="YOU ARE HERE">FOLLOW YOUR DESTINY</div>
-        <div class="weirdcore-text" data-text="WAKE UP">PATHFINDER?</div>
-        <div class="weirdcore-text" data-text="DON'T FORGET">DON'T FORGET</div>
-        <div class="weirdcore-text" data-text="IT'S WATCHING">IT'S WATCHING</div>
-    </div>
+    <!--page container-->
+    <div class="container">
 
-    <div class="page-container">
-        <div class="content-wrapper">
-            <div class="sidebar-placeholder"></div>
 
-            <main class="main-content">
-                <article class="wiki-article">
-                    <h1 class="article-title">Wanderer</h1>
+        <!-- Sidebar -->
+        <sidebar>
+            <div class="window" style="position: relative;z-index: 1;max-width: 100vh;margin: 0 auto;display: flex;flex-direction: column;position: sticky;
+    bottom: 10px; 
+    top: 8px;">
+                <div class="title-bar">
+                    <div class="title-bar-text">Game Title</div>
+                    <div class="title-bar-controls">
+                        <button aria-label="Minimize"></button>
+                        <button aria-label="Maximize"></button>
+                        <button aria-label="Close"></button>
+                    </div>
+                </div>
+                <div style="padding: 8px">
+                    <div class="sidebar-placeholder"></div>
+                    <!-- Navbox -->
+                    <div class="navbox-placeholder"></div>
+                </div>
+            </div>
+        </sidebar>
+        <!--end of sidebar-->
+        <!--Main Content-->
+        <main>
+            <div class="window"
+                style="position: relative;z-index: 1;max-width: 100%;margin: 0 auto;height: fit-content;display: flex;flex-direction: column;">
+                <div class="title-bar">
+                    <div class="title-bar-text">Main Page</div>
+                    <div class="title-bar-controls">
+                        <button aria-label="Minimize"></button>
+                        <button aria-label="Maximize"></button>
+                        <button aria-label="Close"></button>
+                    </div>
+                </div>
+                <div class="field-border" style="padding: 8px">
+                    <!-- Main Article Content -->
+                    <main>
+                        <article>
+                            <h1 class="article-title">Wanderer</h1>
 
-                    <p>
-                        Wanderer is a class that relies on delayed damage and near constant debuff application. Their kit rewards team-play and close attention to timers and deliberately delayed attack rotations. Try hitting as many supernovas as you can.
-                    </p>
+                            <p>
+                                Wanderer is a class that relies on delayed damage and near constant debuff application.
+                                Their
+                                kit rewards team-play and close attention to timers and deliberately delayed attack
+                                rotations.
+                                Try hitting as many supernovas as you can.
+                            </p>
 
-                    <section id="Abilities">
-                        <h2>Abilities</h2>
+                            <section id="Abilities">
+                                <h2>Abilities</h2>
 
-                        <h3>Primary</h3>
-                        <div class="ability-box">
-                            <div>
-                                <div class="ability-name">Celestial Fire</div>
-                                <div class="ability-desc">
-                                    Send a spiral of three explosive projectiles. Each hit applies
-                                    <span class="tooltip" data-status="Overheat">
-                                        <a href="Status_Effects.html#overheat">Overheat</a>
-                                        <span class="tooltiptext">
-                                            <img src="assets/images/icons/blank.png" alt="" class="status-icon">
-                                            <strong>Overheat</strong>
-                                            <span class="tooltiptext-description">
-                                                Explodes after 5s for AoE damage based on damage taken. 3 stacks of
-                                                overheat turns this buff into Meltdown.
-                                            </span>
-                                        </span>
-                                    </span>.
-                                </div>
-                            </div>
-                            <div>
-                                <div class="stat-pill">
-                                    <div>Damage:</div>
-                                    <div>15 (x3)</div>
-                                </div>
-                                <div class="stat-pill">
-                                    <div>GCD:</div>
-                                    <div>1.5</div>
-                                </div>
-                                <div class="stat-pill">
-                                    <div>CD:</div>
-                                    <div>0</div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="patch-variant-list">
-                            <div class="patch-row patch-legacy">
-                                 <div class="patch-icon-wrap">
-                                    <img src="assets/images/icons/PatchIcons/Legacy.png" alt="Legacy Patch icon"
-                                        class="patch-icon">
-                                </div>
-                                <div class="ability-desc">
-                                    Snap your fingers and send a fan of 10 explosive
-                                    projectiles. Each hit applies
-                                    <span class="tooltip" data-status="Overheat">
-                                        <a href="Status_Effects.html#overheat">Overheat</a>
-                                        <span class="tooltiptext">
-                                            <img src="assets/images/icons/blank.png" alt="" class="status-icon">
-                                            <strong>Overheat</strong>
-                                            <span class="tooltiptext-description">
-                                                Explodes after 5s for AoE damage based on damage taken. 3 stacks of
-                                                overheat turns this buff into Meltdown.
-                                            </span>
-                                        </span>
-                                    </span>
-                                </div>
-                                <div class="patch-stats">
-                                    <div class="stat-pill">
-                                        <div>Damage:</div>
-                                        <div>5 (x10)</div>
+                                <h3>Primary</h3>
+                                <div class="ability-box">
+                                    <div>
+                                        <div class="ability-name">Celestial Fire</div>
+                                        <div class="ability-desc">
+                                            Send a spiral of three explosive projectiles. Each hit applies
+                                            <span class="tooltip" data-status="Overheat">
+                                                <a href="Status_Effects.html#overheat">Overheat</a>
+                                                <span class="tooltiptext">
+                                                    <img src="assets/images/icons/blank.png" alt="" class="status-icon">
+                                                    <strong>Overheat</strong>
+                                                    <span class="tooltiptext-description">
+                                                        Explodes after 5s for AoE damage based on damage taken. 3 stacks
+                                                        of
+                                                        overheat turns this buff into Meltdown.
+                                                    </span>
+                                                </span>
+                                            </span>.
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="stat-pill">
+                                            <div>Damage:</div>
+                                            <div>15 (x3)</div>
+                                        </div>
+                                        <div class="stat-pill">
+                                            <div>GCD:</div>
+                                            <div>1.5</div>
+                                        </div>
+                                        <div class="stat-pill">
+                                            <div>CD:</div>
+                                            <div>0</div>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                        </div>
 
-                        <h3>Secondary</h3>
-                        <div class="ability-box">
-                            <div>
-                                <div class="ability-name">Solar Grenade</div>
-                                <div class="ability-desc">
-                                    Throw a star that explodes on contact. When detonated, it releases a sphere of
-                                    energy that lasts 8 seconds and damages targets in its radius. Solar Grenades can
-                                    be shot mid-air by the user.
-                                </div>
-                            </div>
-                            <div>
-                                <div class="stat-pill">
-                                    <div>Damage:</div>
-                                    <div>35 (x8)</div>
-                                </div>
-                                <div class="stat-pill">
-                                    <div>GCD:</div>
-                                    <div>0.35</div>
-                                </div>
-                                <div class="stat-pill">
-                                    <div>CD:</div>
-                                    <div>2</div>
-                                </div>
-                                <div class="stat-pill">
-                                    <div>Max Uses:</div>
-                                    <div>3</div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <h3>Special</h3>
-                        <div class="ability-box">
-                            <div>
-                                <div class="ability-name">Constellation</div>
-                                <div class="ability-desc">
-                                    Shoot yourself in any direction, passing through enemies. Colliding with Solar
-                                    Grenades or enemies affected by
-                                    <span class="tooltip" data-status="Meltdown">
-                                        <a href="Status_Effects.html#meltdown">Meltdown</a>
-                                        <span class="tooltiptext">
-                                            <img src="assets/images/icons/blank.png" alt="" class="status-icon">
-                                            <strong>Meltdown</strong>
-                                            <span class="tooltiptext-description">
-                                                After 4s, deals 30% of damage taken as one hit.
+                                <div class="patch-variant-list">
+                                    <div class="patch-row patch-legacy">
+                                        <div class="patch-icon-wrap">
+                                            <img src="assets/images/icons/PatchIcons/Legacy.png" alt="Legacy Patch icon"
+                                                class="patch-icon">
+                                        </div>
+                                        <div class="ability-desc">
+                                            Snap your fingers and send a fan of 10 explosive
+                                            projectiles. Each hit applies
+                                            <span class="tooltip" data-status="Overheat">
+                                                <a href="Status_Effects.html#overheat">Overheat</a>
+                                                <span class="tooltiptext">
+                                                    <img src="assets/images/icons/blank.png" alt="" class="status-icon">
+                                                    <strong>Overheat</strong>
+                                                    <span class="tooltiptext-description">
+                                                        Explodes after 5s for AoE damage based on damage taken. 3 stacks
+                                                        of
+                                                        overheat turns this buff into Meltdown.
+                                                    </span>
+                                                </span>
                                             </span>
-                                        </span>
-                                    </span>
-                                    causes Supernovas.
+                                        </div>
+                                        <div class="patch-stats">
+                                            <div class="stat-pill">
+                                                <div>Damage:</div>
+                                                <div>5 (x10)</div>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
-                            </div>
-                            <div>
-                                <div class="stat-pill">
-                                    <div>Damage:</div>
-                                    <div>200</div>
-                                </div>
-                                <div class="stat-pill">
-                                    <div>GCD:</div>
-                                    <div>0.5</div>
-                                </div>
-                                <div class="stat-pill">
-                                    <div>CD:</div>
-                                    <div>20</div>
-                                </div>
-                                <div class="stat-pill">
-                                    <div>Max Uses:</div>
-                                    <div>6</div>
-                                </div>
-                            </div>
-                        </div>
 
-                        <h3>Defensive</h3>
-                        <div class="ability-box">
-                            <div>
-                                <div class="ability-name">Astral Projection</div>
-                                <div class="ability-desc">
-                                    Briefly grant
-                                    <span class="tooltip" data-status="Spoofed">
-                                        <a href="Status_Effects.html#spoofed">Spoofed</a>
-                                        <span class="tooltiptext">
-                                            <img src="assets/images/icons/blank.png" alt="" class="status-icon">
-                                            <strong>Spoofed</strong>
-                                            <span class="tooltiptext-description">
-                                                Become invulnerable until you use an attack.
+                                <h3>Secondary</h3>
+                                <div class="ability-box">
+                                    <div>
+                                        <div class="ability-name">Solar Grenade</div>
+                                        <div class="ability-desc">
+                                            Throw a star that explodes on contact. When detonated, it releases a sphere
+                                            of
+                                            energy that lasts 8 seconds and damages targets in its radius. Solar
+                                            Grenades can
+                                            be shot mid-air by the user.
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="stat-pill">
+                                            <div>Damage:</div>
+                                            <div>35 (x8)</div>
+                                        </div>
+                                        <div class="stat-pill">
+                                            <div>GCD:</div>
+                                            <div>0.35</div>
+                                        </div>
+                                        <div class="stat-pill">
+                                            <div>CD:</div>
+                                            <div>2</div>
+                                        </div>
+                                        <div class="stat-pill">
+                                            <div>Max Uses:</div>
+                                            <div>3</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <h3>Special</h3>
+                                <div class="ability-box">
+                                    <div>
+                                        <div class="ability-name">Constellation</div>
+                                        <div class="ability-desc">
+                                            Shoot yourself in any direction, passing through enemies. Colliding with
+                                            Solar
+                                            Grenades or enemies affected by
+                                            <span class="tooltip" data-status="Meltdown">
+                                                <a href="Status_Effects.html#meltdown">Meltdown</a>
+                                                <span class="tooltiptext">
+                                                    <img src="assets/images/icons/blank.png" alt="" class="status-icon">
+                                                    <strong>Meltdown</strong>
+                                                    <span class="tooltiptext-description">
+                                                        After 4s, deals 30% of damage taken as one hit.
+                                                    </span>
+                                                </span>
                                             </span>
-                                        </span>
-                                    </span>
-                                    to yourself and nearby allies. Supernovas deal secondary damage, and each
-                                    implosion reduces your Special cooldown by 1 second.
+                                            causes Supernovas.
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="stat-pill">
+                                            <div>Damage:</div>
+                                            <div>200</div>
+                                        </div>
+                                        <div class="stat-pill">
+                                            <div>GCD:</div>
+                                            <div>0.5</div>
+                                        </div>
+                                        <div class="stat-pill">
+                                            <div>CD:</div>
+                                            <div>20</div>
+                                        </div>
+                                        <div class="stat-pill">
+                                            <div>Max Uses:</div>
+                                            <div>6</div>
+                                        </div>
+                                    </div>
                                 </div>
-                            </div>
-                            <div>
-                                <div class="stat-pill">
-                                    <div>GCD:</div>
-                                    <div>0</div>
-                                </div>
-                                <div class="stat-pill">
-                                    <div>CD:</div>
-                                    <div>20</div>
-                                </div>
-                            </div>
-                        </div>
 
-                        <div class="patch-variant-list">
-                            <div class="patch-row patch-legacy">
-                                <div class="patch-icon-wrap">
-                                    <img src="assets/images/icons/PatchIcons/Legacy.png" alt="Legacy Patch icon"
-                                        class="patch-icon">
-                                </div>
-                                <div class="ability-desc">
-                                    Grant
-                                    <span class="tooltip" data-status="Spoofed">
-                                        <a href="Status_Effects.html#spoofed">Spoofed</a>
-                                        <span class="tooltiptext">
-                                            <img src="assets/images/icons/blank.png" alt="" class="status-icon">
-                                            <strong>Spoofed</strong>
-                                            <span class="tooltiptext-description">
-                                                Become invulnerable until you use an attack.
+                                <h3>Defensive</h3>
+                                <div class="ability-box">
+                                    <div>
+                                        <div class="ability-name">Astral Projection</div>
+                                        <div class="ability-desc">
+                                            Briefly grant
+                                            <span class="tooltip" data-status="Spoofed">
+                                                <a href="Status_Effects.html#spoofed">Spoofed</a>
+                                                <span class="tooltiptext">
+                                                    <img src="assets/images/icons/blank.png" alt="" class="status-icon">
+                                                    <strong>Spoofed</strong>
+                                                    <span class="tooltiptext-description">
+                                                        Become invulnerable until you use an attack.
+                                                    </span>
+                                                </span>
                                             </span>
-                                        </span>
-                                    </span>
-                                    to yourself and nearby allies for a short moment.
-                                    <br>
-                                    Supernovas summon up to 17 stars
-                                    that orbit around you and implode on contact with a target, dealing <strong>Special</strong> damage.
-                                    <br>
-                                    Supernovas no longer deal damage or reduce cooldowns.
+                                            to yourself and nearby allies. Supernovas deal secondary damage, and each
+                                            implosion reduces your Special cooldown by 1 second.
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="stat-pill">
+                                            <div>GCD:</div>
+                                            <div>0</div>
+                                        </div>
+                                        <div class="stat-pill">
+                                            <div>CD:</div>
+                                            <div>20</div>
+                                        </div>
+                                    </div>
                                 </div>
-                                <div class="patch-stats"></div>
-                            </div>
-                        </div>
-                    </section>
 
-                    <div class="navbox-placeholder"></div>
-                </article>
-            </main>
-        </div>
+                                <div class="patch-variant-list">
+                                    <div class="patch-row patch-legacy">
+                                        <div class="patch-icon-wrap">
+                                            <img src="assets/images/icons/PatchIcons/Legacy.png" alt="Legacy Patch icon"
+                                                class="patch-icon">
+                                        </div>
+                                        <div class="ability-desc">
+                                            Grant
+                                            <span class="tooltip" data-status="Spoofed">
+                                                <a href="Status_Effects.html#spoofed">Spoofed</a>
+                                                <span class="tooltiptext">
+                                                    <img src="assets/images/icons/blank.png" alt="" class="status-icon">
+                                                    <strong>Spoofed</strong>
+                                                    <span class="tooltiptext-description">
+                                                        Become invulnerable until you use an attack.
+                                                    </span>
+                                                </span>
+                                            </span>
+                                            to yourself and nearby allies for a short moment.
+                                            <br>
+                                            Supernovas summon up to 17 stars
+                                            that orbit around you and implode on contact with a target, dealing
+                                            <strong>Special</strong> damage.
+                                            <br>
+                                            Supernovas no longer deal damage or reduce cooldowns.
+                                        </div>
+                                        <div class="patch-stats"></div>
+                                    </div>
+                                </div>
+                            </section>
 
+                            <div class="navbox-placeholder"></div>
+                        </article>
+                    </main>
+                </div>
+            </div>
+        </main>
+
+        <!--Footer-->
         <div class="footer-placeholder"></div>
     </div>
-
+    <div class="musicButton"></div>
+    <script> document.body.style.backgroundColor = "#4da6ff" </script>
     <script src="assets/js/template-loader.js"></script>
     <script src="assets/js/weirdcore.js"></script>
 </body>
